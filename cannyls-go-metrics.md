@@ -24,19 +24,24 @@ r.GET("/metrics", func(c *gin.Context) {
 })
 ```
 
+***
 
+Browse http://localhost:8081/metrics, get something similar to this.
 
-### journalRegionMetric
-
-* JournalSync : how many times does the SYNC happen,  type: Counter
-* GcQueueSize : journal's GC queue size, type: Gauge
-* Records in journal,  type:Gauge
-* JournalUsage, type:Gauge
-
-
-
-### DataRegionMetric
-
+```
+# HELP cannyls_go_GcQueueSize how many records have be put in gcqueue
+# TYPE cannyls_go_GcQueueSize gauge
+cannyls_go_GcQueueSize 434
+# HELP cannyls_go_JournalSync how many time Journal syncs
+# TYPE cannyls_go_JournalSync counter
+cannyls_go_JournalSync 1
+# HELP cannyls_go_JournalUsage The usage of JournalRegion, by bytes
+# TYPE cannyls_go_JournalUsage gauge
+cannyls_go_JournalUsage 8720
+# HELP cannyls_go_Records_in_journal records put in the journal region since start
+# TYPE cannyls_go_Records_in_journal counter
+cannyls_go_Records_in_journal 436
+```
 
 ## How to add a new metric?
 ### Define package level opencensus variables
@@ -69,3 +74,5 @@ ostats.Record(context.Background(), x.JournalRegionMetric.GcQueueSize.M(int64(jo
 
 
 
+
+***
