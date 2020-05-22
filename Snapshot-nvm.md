@@ -30,7 +30,7 @@ How many chunks have we written?
 
 ## Format of backing file header.
 
-```
+```golang
 type BackingFileHeader struct {
 	MajorVersion uint16
 	MinorVersion uint16
